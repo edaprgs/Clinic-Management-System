@@ -1,0 +1,300 @@
+@import "base_style.css";
+
+/* -------------------------------------------- DASHBOARD -------------------------------------------- */
+.grid_container {
+    position: relative;
+    display: grid;
+    margin-top: 10px;
+    grid-template-columns: auto 350px;
+    grid-template-rows: auto 5px;
+    padding: 10px;
+    height: 69%;
+}
+
+.grid_container.user {
+    grid-template-columns: auto;
+    padding: 0px;
+    height: 100vh;
+}
+
+.grid_item {
+    padding: 15px;
+    border: 1px solid var(--grayC);
+    text-align: center;
+}
+
+/* USERS */
+.users_short {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    display: flex;
+    gap: 150px;
+}
+
+.user_buttons {
+    margin-top: 5px;
+    gap: 5px;
+    display: flex;
+}
+
+.add_user_btn img {
+    width: 35px;
+    padding: 10px;
+    background-color: var(--darkBlue);
+    border-radius: 5px;
+}
+
+.see_more {
+    outline: none;
+    border: none;
+    border-radius: 5px;
+    width: 85px;
+    height: 35px;
+    font-size: 13px;
+    cursor: pointer;
+    background-color: white;
+    color: var(--darkBlue);
+    border: 1px solid var(--grayA);
+    font-weight: 900;
+}
+
+.user_short_table, .logs_table {
+    position: relative;
+    font-size: 14px;
+    margin-top: 10px;
+    width: 100%;
+    background-color: white;
+}
+
+.user_short_table td {
+    text-align: left;
+    padding: 10px;
+    background-color: var(--blueC);
+}
+
+/* LOGS */
+.logs_container {
+    position: relative;  
+    height: 310px; 
+    overflow-y: auto;
+}
+
+.logs_list p {
+    margin-bottom: 10px;
+}
+
+.logs_container::-webkit-scrollbar {
+    width: 0; 
+}
+
+.logs_table thead {
+    background-color: var(--blueC);
+    position: sticky;
+    top: 0;
+    font-size: 14px;
+    height: 30px;
+}
+
+.logs_table td {
+    padding: 10px;
+}
+
+/* -------------------------------------------- PROFILE -------------------------------------------- */
+/* style here */
+
+/* -------------------------------------------- USER MANAGEMENT -------------------------------------------- */
+.ur-container {
+    margin-left: 110px;
+    margin-right: 2%;
+}
+
+.update-icon {
+    position: absolute;
+    top: 18px;
+    right: 25px;
+    width: 23px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.update-icon:active {
+    transform: translateY(1px);
+}
+
+/* -------------------------------------------- USER TABLE -------------------------------------------- */
+.user-header p {
+    position: relative;
+    top: 20px;
+    text-align: left;
+    padding: 0px 25px;
+    font-weight: 900;
+    font-size: 18px;
+}
+
+.user-table {
+    position: relative; 
+    margin-top: 15px;
+    width: 95%;
+    line-height: 1;
+    color: var(--darkBlue);
+    background-color: white;
+    font-size: 15px;
+}
+
+.user-table.request {
+    top: 190px; 
+}
+
+/* -------------------------------------------- USER INFORMATION-------------------------------------------- */
+.back-icon img {
+    position: relative;
+    width: 20px;
+    z-index: 1;
+    top: 16px;
+    right: 15px;
+}
+
+.back-icon img:active {
+    transform: translateX(2px);
+}
+
+/* --------------------------- PATIENT DETAILS NAVBAR ---------------------------- */
+.nav-underline {
+    position: relative;
+    display: flex;
+    top: 7px;
+    margin-left: 40px;
+}
+
+.nav-item:active {
+    transform: translateY(1px);
+}
+
+.nav-underline .nav-link {
+    border: none; 
+    text-decoration: none; 
+    padding: 1.3em 1rem; 
+    color: var(--grayA); 
+}
+
+.nav-underline .nav-link.active {
+    border-bottom: 2px solid var(--blueD);
+    color: var(--blueD); 
+}
+
+.user-bg {
+    position: relative;
+}
+
+/* Input boxes */
+.inputBox.username, .inputBox.password {
+    width: 460px;
+}
+
+.gender, .user_role {
+    width: 305px;
+}
+
+.inputBox.fName, .inputBox.mName, .inputBox.lName , .inputBox.email {
+    width: 300px;
+}
+
+.edit_email {
+    width: 460px;
+}
+
+.edit_user_role {
+    width: 470px;
+}
+
+.edit_gender {
+    width: 450px;
+}
+
+.inputBox.edit_password {
+    margin-top: 30px;
+    width: 500px;
+}
+
+.inputBox.edit_password input {
+    border: 2px solid #e3e4e5;
+}
+
+.inputBox.edit_password span {
+    color: #8f979e;
+}
+
+.reset_pass {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 160px;
+    width: 72%;
+    border: 1px solid #e9ebef;
+    margin-top: 40px;
+    height: 100px;
+}
+
+.med-header.admin {
+    margin-top: 10px;
+    width: 930px;
+}
+
+/* dropdown styles */
+input, select {
+    padding: 10px;
+    border: 2px solid var(--blueB);
+    border-radius: 5px;
+    outline-color: var(--blueB);
+    color: var(--darkBlue);
+    font-size: 1em;
+}
+
+.u_row {
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    margin-top: 30px;
+}
+
+.u_row.firstRow {
+    margin-top: 55px;
+    gap: 15px; 
+}
+
+.u_row.secondRow {
+    gap: 10px; 
+}
+
+.u_row.thirdRow {
+    gap: 10px;
+}
+
+.btn-new-pass {
+    position: relative;
+    margin-top: 30px;
+    color: white;
+    background-color: #e3e4e5;
+    color: #8f979e;
+    border: none;
+    border-radius: 5px;
+    width: 180px;
+    height: 40px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.flash-message {
+    position: relative;
+    left: 0; 
+    width: 72%;
+    padding: 15px;
+    margin-top: 20px;
+    background-color: #C1E1C1;
+    font-weight: 900;
+    color: #355E3B;
+    text-align: center;
+    box-sizing: border-box; 
+}

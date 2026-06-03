@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block title %}DocCare | Dashboard{% endblock title %}
+{% block link %} 
+    <link rel="stylesheet" href="{{ url_for('static', filename='medtech_style.css') }}"> 
+{% endblock %}
+
+{% block content %}
+
+    <div class="sidenav-bg">
+        <div class="cms-logo">
+            <img src="{{ url_for('static', filename='/images/DocCare Logo.png') }}">
+        </div>
+        <ul>
+            <li class="selected-icon-bg">
+                <img src="{{ url_for('static', filename='images/Dashboard.png') }}"> 
+                <p>Dashboard</p>
+            </li>
+            <a href="{{ url_for('medtech.patient') }}">
+                <li class="icon-bg">
+                    <img src="{{ url_for('static', filename='images/Patient Record.png') }}"> 
+                    <p>Patient</p>
+                </li>
+            </a>
+            <!-- <a href="{{ url_for('medtech.profile') }}">
+                <li class="icon-bg">
+                    <img src="{{ url_for('static', filename='images/Profile.png') }}"> 
+                    <p>Profile</p>
+                </li>
+            </a> -->
+        </ul>
+        <div class="foot-nav">
+            <div class="sidenav-user-bg">
+                <img src="{{ url_for('static', filename='images/Edward.png') }}" class="user-img">
+                <div>
+                    <h3>{{ info[0] }}</h3>
+                    <p>{{ info[2] }}</p>
+                </div>
+            </div>
+            <ul>
+                <li class="logout" id="logoutButton">
+                    <img src="{{ url_for('static', filename='images/Logout.png') }}">
+                    <p>Logout</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <main>
+        <center>
+            <!-- DASHBOARD -->
+            <div class="doctor-bg">
+                <img src="{{ url_for('static', filename='images/DocCare BG.png') }}">
+                <div class="greetings-name">
+                    <p>Welcome,</p>
+                    <h2>{{ info[0] }}</h2>
+                </div>
+                <div class="greetings">
+                    <p>Have a nice day at work!</p>
+                </div>
+            </div>
+        </center>
+
+        <div class="grid_container">
+            <div class="grid_item">
+                <div class="notif-header">
+                    <div class="notif-box">
+                    <p class="request-header">Laboratory Test Request</p>
+                    <span id="notifs"></span>
+                    </div>
+                </div>
+                <center>
+                    <div class="notification-container">
+                        <div id="notificationList">
+                            {% for labrequest in labrequests %}
+                                <form method="GET" action="/medtech/laboratory_test/">
+                                    <input id="order_id" name="order_id" value="{{ labrequest[0] }}" hidden>
+                                    <input id="patient_id" name="patient_id" value="{{ labrequest[1] }}" hidden>
+                                    <button style="background: none; border: none; font-size: 14px; width: 100%;">
+                                        <div class="notif_card unread" data-id="{{ labrequest[0] }}">
+                                            <div class="description">
+                                                <p class="user_activity">
+                                                    <strong>DR. {{ labrequest[2] }}</strong> sent you a laboratory job order for patient <br>
+                                                    <b>{{ labrequest[3] }}</b>
+                                                </p>
+                                                <p class="time" id="time"></p>
+                                            </div>
+                                        </div>
+                                    </button>
+                                </form>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </center>
+            </div>
+
+            <div class="grid_item">
+                <div class="short_patient_list">
+                    <div class="patients_short">
+                        <p><b>Reports</b></p>
+                        <div class="patient_buttons">
+                            <a href="{{ url_for('medtech.patient') }}">
+                                <div>
+                                    <button class="see_more">SEE MORE</button>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    {% for patient in patients %}
+                        <table class="patient_short_table">
+                            <tr>
+                                <td rowspan="3">
+                                    <strong>{{ patient[2] }}</strong> <br>
+                                    <em style="color: var(--grayA);">{{ patient[3] }}</em>
+                                </td>
+                                <td>
+                                    <!-- VIEW RECORD -->
+                                    <form method="GET" action="/medtech/laboratory_report/">
+                                        <div class="patient_record">
+                                            <input id="order_id" name="order_id" value="{{ patient[0] }}" hidden>
+                                            <input id="patient_id" name="patient_id" value="{{ patient[1] }}" hidden>
+                                            <input id="report_id" name="report_id" value="{{ patient[6] }}" hidden>
+                                            <button type="submit" style="background: none; border: none;">
+                                                <img src="{{ url_for('static', filename='images/Folder.png') }}" title="Patient Record">
+                                            </button>
+                                        </div>
+                                    </form> 
+                                </td>
+                            </tr>
+                        </table>
+                    {% endfor %}
+            </div>
+        </div>
+        
+    </main>
+
+    <div id="toast-container">
+        
+    </div>
+
+    <script>
+        // LAB REQUEST NOTIFICATION
+        const unreadMessages = document.querySelectorAll(".unread");
+
+        function updateUnreadCount() {
+            const unreadCount = document.querySelectorAll(".unread").length;
+            const unread = document.getElementById("notifs");
+            unread.innerText = unreadCount;
+        }
+
+        function markAsRead(message) {
+            message.classList.remove("unread");
+            updateUnreadCount();
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const readState = JSON.parse(localStorage.getItem('readState')) || {};
+
+            const unreadMessages = Array.from(document.querySelectorAll(".unread")).reverse();
+            unreadMessages.forEach(message => {
+                const messageId = message.getAttribute('data-id');
+                if (readState[messageId]) {
+                    message.classList.remove("unread");
+                } else {
+                 
+                    message.addEventListener("click", () => {
+                        markAsRead(message);
+                
+                        readState[messageId] = true;
+                        localStorage.setItem('readState', JSON.stringify(readState));
+                    });
+                }
+            });
+            updateUnreadCount();
+        });
+        
+        // NOTIFICATION
+        var socket = io.connect('http://' + document.domain + ':' + location.port);
+
+        socket.on('connect', function () {
+            console.log('Connected to Socket.IO');
+        });
+    
+        socket.on('send_notification_medtech', function (data) {
+            const notificationMessage = data.message;
+            console.log('Received notification:', notificationMessage);
+            displayToast(notificationMessage);
+        });
+    
+        function displayToast(message) {
+           
+            var toastContainer = document.getElementById('toast-container');
+            var newToast = document.createElement('div');
+            newToast.className = 'toast hide';
+            newToast.innerHTML = `
+                <div class="toast-header">
+                    <strong class="mr-auto">NOTIFICATION</strong>
+                    <button type="button" class="close-btn" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="notification-body toast-body">
+                    ${message}
+                </div>
+            `;
+
+            toastContainer.appendChild(newToast);
+    
+            newToast.classList.add('show');
+    
+            var closeButton = newToast.querySelector('.close-btn');
+            closeButton.addEventListener('click', function () {
+                newToast.classList.remove('show');
+                setTimeout(function () {
+                    newToast.remove(); 
+                }, 500); 
+            });
+        }
+    </script>
+
+{% endblock %}

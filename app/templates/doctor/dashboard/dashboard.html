@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% block title %}DocCare | Dashboard{% endblock title %}
+{% block link %} <link rel="stylesheet" href="{{ url_for('static', filename='doctor_style.css') }}"> {% endblock %}
+
+{% block content %}
+    <!-- NAVIGATION -->
+    <div class="sidenav-bg">
+        <div class="cms-logo">
+            <img src="{{ url_for('static', filename='/images/DocCare Logo.png') }}">
+        </div>
+        <ul>
+            <li class="selected-icon-bg">
+                <img src="{{ url_for('static', filename='images/Dashboard.png') }}"> 
+                <p>Dashboard</p>
+            </li>
+            <!-- <a href="{{ url_for('doctor.calendar') }}">
+                <li class="icon-bg">
+                    <img src="{{ url_for('static', filename='images/Calendar.png') }}"> 
+                    <p>Calendar</p>
+                </li>
+            </a> -->
+            <a href="{{ url_for('doctor.appointment') }}">
+                <li class="icon-bg">
+                    <img src="{{ url_for('static', filename='images/Appointment.png') }}"> 
+                    <p>Appointment</p>
+                </li>
+            </a>
+            <a href="{{ url_for('doctor.schedule') }}">
+                <li class="icon-bg">
+                    <img src="{{ url_for('static', filename='images/Schedule.png') }}"> 
+                    <p>Schedule</p>
+                </li>
+            </a>
+            <a href="{{ url_for('doctor.patient') }}">
+                <li class="icon-bg">
+                    <img src="{{ url_for('static', filename='images/Patient Record.png') }}"> 
+                    <p>Patient</p>
+                </li>
+            </a>
+            <!-- <a href="{{ url_for('doctor.profile') }}">
+                <li class="icon-bg">
+                    <img src="{{ url_for('static', filename='images/Profile.png') }}"> 
+                    <p>Profile</p>
+                </li>
+            </a> -->
+        </ul>
+        <div class="foot-nav">
+            <div class="sidenav-user-bg">
+                <img src="{{ url_for('static', filename='images/Eda.png') }}" class="user-img">
+                <div>
+                    <h3>{{ info[0] }}</h3>
+                    <p>{{ info[2] }}</p>
+                </div>
+            </div>
+            <ul>
+                <li class="logout" id="logoutButton">
+                    <img src="{{ url_for('static', filename='images/Logout.png') }}">
+                    <p>Logout</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+   <main>
+       <center>
+            <div class="doctor-bg">
+                <img src="{{ url_for('static', filename='images/DocCare BG.png') }}">
+                <div class="greetings-name">
+                    <p>Welcome,</p>
+                    <h2>{{ info[0] }}</h2>
+                </div>
+                <div class="greetings">
+                    <p>Have a nice day at work!</p>
+                </div>
+            </div>
+            <p class="date-time" id="demo"></p>
+
+            <div class="grid_container">
+                <!-- APPOINTMENTS -->
+                <div class="grid_item">
+                    <div class="appoint_list">
+                        <p style="margin-top: 15px; text-align:left;"><strong>Appointment of the Day</strong></p>
+                        <div class="appointement_short_container">
+                            <table class="appointment_short_table">
+                                <thead>
+                                    <th>DATE & TIME</th>
+                                    <th>PATIENT</th>
+                                    <th>STATUS</th>
+                                    <th>CONTACT NUMBER</th>
+                                </thead>
+                                <tbody>
+                                    {% if sched_data %}
+                                        {% for sched_today in sched_data %}
+                                            <tr>
+                                                <td> {{ sched_today.date_appointment }} {{sched_today.time_appointment}}</td>
+                                                <td>{{ sched_today.first_name }} {{ sched_today.middle_name }} {{ sched_today.last_name }}</td>
+                                                <td> 
+                                                    <div class="status_short">
+                                                        <p class="status">
+                                                            <strong> {{ sched_today.status_ }} </strong>
+                                                        </p>
+                                                    </div>
+                                                </td>
+                                                <td>{{ sched_today.contact_number }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr>
+                                            <td> No data </td>
+                                            <td>No data</td>
+                                            <td> No data </td>
+                                            <td> No data </td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PATIENTS -->
+                <div class="grid_item">
+                    <div class="short_patient_list">
+                        <div class="patients_short">
+                            <p><strong>Patients</strong></p>
+                            <div class="patient_buttons">
+                                <a href="{{ url_for('doctor.add_patient') }}">
+                                    <div class="add_patient_btn">
+                                        <img src="{{ url_for('static', filename='images/Add User.png') }}" title="Add User">
+                                    </div>
+                                </a>
+                                <a href="{{ url_for('doctor.patient') }}">
+                                    <div>
+                                        <button class="see_more">SEE MORE</button>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        {% for patient in patients %}
+                            <table class="patient_short_table">
+                                <tr>
+                                    <td rowspan="3">
+                                        <strong>{{ patient[1] }} {{ patient[3] }}</strong> <br>
+                                        <em style="color: var(--grayA);">{{ patient[15] }}</em>
+                                    </td>
+                                    <td>
+                                        <!-- VIEW RECORD -->
+                                        <form method="GET" action="/doctor/patient_record/">
+                                            <div class="patient_record">
+                                                <input id="patient_id" name="patient_id" value="{{ patient[0] }}" type="hidden">
+                                                <button type="submit" style="background: none; border: none;">
+                                                    <img src="{{ url_for('static', filename='images/Folder.png') }}" title="Patient Record">
+                                                </button>
+                                            </div>
+                                        </form> 
+                                    </td>
+                                </tr>
+                            </table>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </center>
+   </main>
+   
+   <script src="{{ url_for('static', filename='doctor_dashboard_script.js') }}"></script>
+   <!-- <div id="userId" data-userid="{{ info[3] }}" style="display: none;"></div> -->
+
+   <div id="toast-container">
+        
+   </div>
+
+   <script>
+        // TO DISPLAY THE DATE
+        function displayDateAndTime() {
+        const demoElement = document.getElementById('demo');
+
+            function updateDateAndTime() {
+                const currentDateAndTime = new Date();
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const formattedDateAndTime = currentDateAndTime.toLocaleDateString(undefined, options);
+
+            demoElement.innerHTML = `TODAY IS ${formattedDateAndTime.toUpperCase()}`;
+        }
+        updateDateAndTime();
+        setInterval(updateDateAndTime);
+    }
+    displayDateAndTime(); 
+    
+    // NOTIFICATION
+    var socket = io.connect('http://' + document.domain + ':' + location.port);
+
+    socket.on('connect', function () {
+        console.log('Connected to Socket.IO');
+    });
+
+    socket.on('send_notification_doctor', function (data) {
+        const notificationMessage = data.message;
+        console.log('Received notification:', notificationMessage);
+        displayToast(notificationMessage);
+    });
+
+    function displayToast(message) {
+       
+        var toastContainer = document.getElementById('toast-container');
+        var newToast = document.createElement('div');
+        newToast.className = 'toast hide';
+        newToast.innerHTML = `
+            <div class="toast-header">
+                <strong class="mr-auto">NOTIFICATION</strong>
+                <button type="button" class="close-btn" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="notification-body toast-body">
+                ${message}
+            </div>
+        `;
+
+        toastContainer.appendChild(newToast);
+
+        newToast.classList.add('show');
+
+        var closeButton = newToast.querySelector('.close-btn');
+        closeButton.addEventListener('click', function () {
+            newToast.classList.remove('show');
+            setTimeout(function () {
+                newToast.remove(); 
+            }, 500); 
+        });
+    }
+</script>
+    
+{% endblock %}
